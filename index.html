@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>پرسشنامه کریپتویی رمزینکس</title>
+  <meta name="description" content="پرسشنامه تعاملی کریپتو با تم تیره و رنگ‌های سازمانی رمزینکس" />
+  <style>
+    :root {
+      --bg: #070707;
+      --surface: #101010;
+      --surface-2: #171717;
+      --card: rgba(255, 255, 255, 0.055);
+      --card-border: rgba(255, 255, 255, 0.10);
+      --text: #f7f7f7;
+      --muted: #a7a7a7;
+      --muted-2: #777777;
+      --yellow: #ffd21f;
+      --orange: #ff8a00;
+      --orange-2: #ff6b00;
+      --green: #38d996;
+      --red: #ff5c77;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.52);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Vazirmatn", "IRANSans", "Tahoma", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 210, 31, 0.20), transparent 28rem),
+        radial-gradient(circle at 85% 18%, rgba(255, 112, 0, 0.16), transparent 28rem),
+        linear-gradient(180deg, #090909 0%, #050505 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at center, black, transparent 72%);
+      opacity: 0.35;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .page {
+      width: min(100%, 940px);
+      margin: 0 auto;
+      padding: 20px 16px 34px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      padding: 10px 0 18px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      box-shadow: 0 0 34px rgba(255, 138, 0, 0.24);
+      position: relative;
+      isolation: isolate;
+    }
+
+    .brand-mark::after {
+      content: "R";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #111;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-title {
+      display: grid;
+      gap: 2px;
+    }
+
+    .brand-title strong {
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-title span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: #171000;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      font-size: 0.75rem;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(255, 138, 0, 0.16);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 11vw, 5rem);
+      line-height: 1.08;
+      letter-spacing: -0.065em;
+      max-width: 760px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(110deg, #fff 0%, var(--yellow) 42%, var(--orange) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.9;
+      max-width: 620px;
+    }
+
+    .quiz-shell {
+      margin-top: 20px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035)),
+        rgba(12, 12, 12, 0.84);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    .quiz-top {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .score-chip,
+    .counter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .score-chip b,
+    .counter-chip b {
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      height: 9px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      direction: ltr;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+      box-shadow: 0 0 22px rgba(255, 178, 0, 0.42);
+      transition: width 340ms ease;
+    }
+
+    .quiz-body {
+      padding: 20px 18px 18px;
+    }
+
+    .question-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.045);
+      font-size: 0.76rem;
+      font-weight: 750;
+    }
+
+    .badge.scored {
+      color: #1a1200;
+      background: linear-gradient(135deg, rgba(255, 210, 31, 0.95), rgba(255, 138, 0, 0.95));
+      border-color: transparent;
+    }
+
+    .question-title {
+      margin: 0;
+      font-size: clamp(1.4rem, 7vw, 2.45rem);
+      line-height: 1.45;
+      letter-spacing: -0.045em;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: var(--radius-md);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.045);
+      text-align: right;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+
+    .option-btn:hover,
+    .option-btn:focus-visible {
+      outline: none;
+      transform: translateY(-1px);
+      border-color: rgba(255, 210, 31, 0.42);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.20);
+    }
+
+    .option-label {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      font-weight: 780;
+    }
+
+    .option-icon {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: inherit;
+    }
+
+    .option-btn.is-correct {
+      border-color: rgba(56, 217, 150, 0.74);
+      background: rgba(56, 217, 150, 0.12);
+    }
+
+    .option-btn.is-correct .option-icon {
+      background: var(--green);
+      color: #06170f;
+    }
+
+    .option-btn.is-wrong {
+      border-color: rgba(255, 92, 119, 0.72);
+      background: rgba(255, 92, 119, 0.11);
+    }
+
+    .option-btn.is-wrong .option-icon {
+      background: var(--red);
+      color: #1e0308;
+    }
+
+    .option-btn.is-muted {
+      opacity: 0.52;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      transform: none;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .feedback.show {
+      display: block;
+      animation: rise 260ms ease both;
+    }
+
+    .feedback.good {
+      border-color: rgba(56, 217, 150, 0.38);
+      background: linear-gradient(180deg, rgba(56, 217, 150, 0.12), rgba(56, 217, 150, 0.045));
+    }
+
+    .feedback.bad {
+      border-color: rgba(255, 92, 119, 0.34);
+      background: linear-gradient(180deg, rgba(255, 92, 119, 0.10), rgba(255, 255, 255, 0.035));
+    }
+
+    .feedback.neutral {
+      border-color: rgba(255, 210, 31, 0.35);
+      background: linear-gradient(180deg, rgba(255, 210, 31, 0.11), rgba(255, 255, 255, 0.035));
+    }
+
+    .feedback-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .feedback p {
+      margin: 0;
+      color: #d6d6d6;
+      line-height: 1.85;
+      font-size: 0.92rem;
+    }
+
+    .answer-line {
+      margin: 10px 0 0 !important;
+      color: var(--text) !important;
+      font-weight: 800;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 16px;
+      font-weight: 900;
+      transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+    }
+
+    .primary-btn {
+      color: #171000;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      box-shadow: 0 18px 36px rgba(255, 138, 0, 0.18);
+    }
+
+    .secondary-btn {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .primary-btn:hover,
+    .primary-btn:focus-visible,
+    .secondary-btn:hover,
+    .secondary-btn:focus-visible {
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .result {
+      display: none;
+      padding: 22px 18px 20px;
+    }
+
+    .result.show {
+      display: block;
+      animation: rise 300ms ease both;
+    }
+
+    .result-card {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 18px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255, 210, 31, 0.26);
+      background:
+        radial-gradient(circle at top left, rgba(255, 210, 31, 0.20), transparent 24rem),
+        radial-gradient(circle at bottom right, rgba(255, 138, 0, 0.18), transparent 22rem),
+        rgba(255, 255, 255, 0.055);
+    }
+
+    .result-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255, 210, 31, 0.22), transparent 35%, rgba(255, 138, 0, 0.18));
+      mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 1px;
+    }
+
+    .result-label {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: #1a1200;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .result h2 {
+      margin: 16px 0 8px;
+      font-size: clamp(2rem, 10vw, 4.4rem);
+      line-height: 1.16;
+      letter-spacing: -0.06em;
+    }
+
+    .result p {
+      margin: 0;
+      color: #d3d3d3;
+      line-height: 1.9;
+    }
+
+    .score-big {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 18px;
+      color: var(--text);
+    }
+
+    .score-big strong {
+      font-size: clamp(3.2rem, 18vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: -0.08em;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .score-big span {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .summary-item {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(0, 0, 0, 0.16);
+    }
+
+    .summary-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+
+    .summary-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .review-list {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .review-item {
+      padding: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .review-item strong {
+      display: block;
+      line-height: 1.7;
+      font-size: 0.92rem;
+    }
+
+    .review-item span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+
+    .review-item.correct {
+      border-color: rgba(56, 217, 150, 0.22);
+    }
+
+    .review-item.wrong {
+      border-color: rgba(255, 92, 119, 0.22);
+    }
+
+    .review-item.fun {
+      border-color: rgba(255, 210, 31, 0.22);
+    }
+
+    .footer-note {
+      margin: 18px 4px 0;
+      color: var(--muted-2);
+      font-size: 0.78rem;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 700px) {
+      .page {
+        padding: 34px 24px 54px;
+      }
+
+      .hero {
+        padding-top: 18px;
+      }
+
+      .brand-mark {
+        width: 46px;
+        height: 46px;
+        border-radius: 16px;
+      }
+
+      .brand-title strong {
+        font-size: 1.05rem;
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+      }
+
+      .quiz-top,
+      .quiz-body,
+      .result {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .option-btn {
+        min-height: 72px;
+        padding: 16px;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .result-card {
+        padding: 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero" aria-labelledby="pageTitle">
+      <div class="brand-row">
+        <div class="brand" aria-label="Ramzinex quiz">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong>رمزینکس کوییز</strong>
+            <span>چند سؤال، یک امتیاز، کلی نکته</span>
+          </div>
+        </div>
+        <span class="pill">کریپتو تست</span>
+      </div>
+
+      <h1 id="pageTitle">دانش کریپتویی‌ات رو <span class="gradient-text">بسنج!</span></h1>
+      <p>به سؤال‌ها جواب بده؛ بعد از هر پاسخ، گزینه درست و توضیح کوتاه رو می‌بینی. آخرش هم امتیازت و لقب کریپتویی‌ات مشخص می‌شه.</p>
+    </header>
+
+    <section class="quiz-shell" aria-live="polite">
+      <div id="quizArea">
+        <div class="quiz-top">
+          <div class="meta-row">
+            <span class="counter-chip">سؤال <b id="currentQuestion">۱</b> از <b id="totalQuestions">۱۰</b></span>
+            <span class="score-chip">امتیاز: <b id="liveScore">۰</b></span>
+          </div>
+          <div class="progress-wrap" aria-hidden="true">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="quiz-body">
+          <div class="question-kicker" id="questionKicker"></div>
+          <h2 class="question-title" id="questionTitle"></h2>
+          <div class="options" id="options"></div>
+
+          <div class="feedback" id="feedback">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <p id="feedbackText"></p>
+            <p class="answer-line" id="correctAnswerText"></p>
+          </div>
+
+          <div class="actions">
+            <button class="primary-btn" id="nextBtn" disabled>ادامه</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result" id="resultArea">
+        <div class="result-card">
+          <span class="result-label">نتیجه نهایی</span>
+          <h2 id="resultTitle">خیلی کارت درسته!</h2>
+          <p id="resultDescription"></p>
+          <div class="score-big">
+            <strong id="finalScore">۰</strong>
+            <span id="finalScoreText">از ۹ امتیاز</span>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span>پاسخ‌های درست</span>
+              <strong id="correctCount">۰</strong>
+            </div>
+            <div class="summary-item">
+              <span>پاسخ‌های نیازمند مرور</span>
+              <strong id="wrongCount">۰</strong>
+            </div>
+            <div class="summary-item">
+              <span>سؤال فان بدون امتیاز</span>
+              <strong>۱</strong>
+            </div>
+          </div>
+
+          <div class="review-list" id="reviewList"></div>
+
+          <div class="actions">
+            <button class="primary-btn" id="restartBtn">دوباره بازی کن</button>
+            <button class="secondary-btn" id="shareBtn" type="button">کپی نتیجه</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">این پرسشنامه صرفاً برای آموزش و سرگرمی طراحی شده و توصیه سرمایه‌گذاری نیست.</p>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        question: "هاوینگ بیت‌کوین هر چند سال رخ می‌ده؟",
+        options: ["هر ۲ سال", "هر ۴ سال", "هر ۶ سال", "هر ۱۰ سال"],
+        correctIndex: 1,
+        explanation: "هاوینگ بیت‌کوین تقریباً هر ۲۱۰ هزار بلاک اتفاق می‌افتد که به طور میانگین حدود ۴ سال زمان می‌برد.",
+        scored: true
+      },
+      {
+        question: "بیشترین اهرم رمزینکس چند برابره؟",
+        options: ["۵ برابر", "۱۰ برابر", "۲۰ برابر", "۵۰ برابر"],
+        correctIndex: 2,
+        explanation: "در رمزینکس بیشترین اهرم ۲۰ برابر است؛ یعنی می‌توان با سرمایه کمتر، موقعیت بزرگ‌تری گرفت، البته با ریسک بالاتر.",
+        scored: true
+      },
+      {
+        question: "کدوم ارز دیجیتال با ماینر استخراج نمی‌شه؟",
+        options: ["بیت‌کوین", "زی‌کش", "اتریوم", "لایت‌کوین"],
+        correctIndex: 2,
+        explanation: "اتریوم بعد از مهاجرت به سازوکار اثبات سهام، دیگر با ماینر استخراج نمی‌شود. بیت‌کوین، زی‌کش و لایت‌کوین همچنان مبتنی بر استخراج هستند.",
+        scored: true
+      },
+      {
+        question: "توی رمزینکس تا چقدر می‌شه وام گرفت؟",
+        options: ["۱۰۰۰ تتر", "۴۰۰۰ تتر", "۸۰۰۰ تتر", "۱۶ هزار تتر"],
+        correctIndex: 3,
+        explanation: "در رمزینکس امکان دریافت چهار وام همزمان ۴ هزار تتری وجود دارد؛ یعنی مجموعاً تا ۱۶ هزار تتر.",
+        scored: true
+      },
+      {
+        question: "کدوم استراتژی سرمایه‌گذاری امن‌تره؟",
+        options: ["DCA یا خرید پله‌ای", "مارتینگل", "ورود با کل سرمایه در یک نقطه", "اهرم بالا روی یک معامله"],
+        correctIndex: 0,
+        explanation: "استراتژی DCA با تقسیم سرمایه در بازه‌های زمانی مختلف، ریسک ورود در یک نقطه نامناسب را کمتر می‌کند.",
+        scored: true
+      },
+      {
+        question: "کدوم نوع سفارش رو رمزینکس نداره؟",
+        options: ["OCO", "حد ضرر متحرک", "حد سود", "هیچکدام"],
+        correctIndex: 3,
+        explanation: "رمزینکس سفارش‌های OCO، حد ضرر متحرک و حد سود را دارد؛ پس پاسخ درست «هیچکدام» است.",
+        scored: true
+      },
+      {
+        question: "کدوم ارز مربوط به یک صرافی غیرمتمرکز بزرگه؟",
+        options: ["هایپرلیکویید", "فایل‌کوین", "مونرو", "آوه"],
+        correctIndex: 0,
+        explanation: "هایپرلیکویید با اکوسیستم صرافی غیرمتمرکز Hyperliquid شناخته می‌شود و به همین دلیل گزینه درست است.",
+        scored: true
+      },
+      {
+        question: "رمزینکس چند نوع ربات معامله‌گر داره؟",
+        options: ["۱ نوع", "۲ نوع", "۳ نوع", "۵ نوع"],
+        correctIndex: 2,
+        explanation: "رمزینکس سه نوع ربات معامله‌گر دارد: اسپات گرید، مارتینگل و اسمارت ریبالانس.",
+        scored: true
+      },
+      {
+        question: "کدوم ارز دیجیتال خوشمزه‌تره؟",
+        options: ["یونی‌سواپ", "پنکیک‌سواپ با نماد CAKE", "چین‌لینک", "سولانا"],
+        correctIndex: 1,
+        explanation: "این سؤال امتیاز ندارد، ولی از اسم CAKE مشخص است که پنکیک‌سواپ خوشمزه‌ترین گزینه است!",
+        scored: false
+      },
+      {
+        question: "حداقل پولی که در رمزینکس می‌شه باهاش طلا خرید چقدره؟",
+        options: ["۱۰ هزار تومان", "۵۰ هزار تومان", "۱۰۰ هزار تومان", "۵۰۰ هزار تومان"],
+        correctIndex: 2,
+        explanation: "حداقل مبلغ خرید طلا در رمزینکس ۱۰۰ هزار تومان است.",
+        scored: true
+      }
+    ];
+
+    const state = {
+      current: 0,
+      score: 0,
+      answers: []
+    };
+
+    const totalScored = questions.filter(q => q.scored).length;
+
+    const elements = {
+      currentQuestion: document.getElementById("currentQuestion"),
+      totalQuestions: document.getElementById("totalQuestions"),
+      liveScore: document.getElementById("liveScore"),
+      progressBar: document.getElementById("progressBar"),
+      questionKicker: document.getElementById("questionKicker"),
+      questionTitle: document.getElementById("questionTitle"),
+      options: document.getElementById("options"),
+      feedback: document.getElementById("feedback"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackText: document.getElementById("feedbackText"),
+      correctAnswerText: document.getElementById("correctAnswerText"),
+      nextBtn: document.getElementById("nextBtn"),
+      quizArea: document.getElementById("quizArea"),
+      resultArea: document.getElementById("resultArea"),
+      resultTitle: document.getElementById("resultTitle"),
+      resultDescription: document.getElementById("resultDescription"),
+      finalScore: document.getElementById("finalScore"),
+      finalScoreText: document.getElementById("finalScoreText"),
+      correctCount: document.getElementById("correctCount"),
+      wrongCount: document.getElementById("wrongCount"),
+      reviewList: document.getElementById("reviewList"),
+      restartBtn: document.getElementById("restartBtn"),
+      shareBtn: document.getElementById("shareBtn")
+    };
+
+    function renderQuestion() {
+      const q = questions[state.current];
+      const questionNumber = state.current + 1;
+
+      elements.currentQuestion.textContent = toPersianDigits(questionNumber);
+      elements.totalQuestions.textContent = toPersianDigits(questions.length);
+      elements.liveScore.textContent = toPersianDigits(state.score);
+      elements.progressBar.style.width = `${(state.current / questions.length) * 100}%`;
+      elements.questionTitle.textContent = q.question;
+      elements.nextBtn.disabled = true;
+      elements.nextBtn.textContent = state.current === questions.length - 1 ? "دیدن نتیجه" : "ادامه";
+
+      elements.feedback.className = "feedback";
+      elements.feedbackTitle.textContent = "";
+      elements.feedbackText.textContent = "";
+      elements.correctAnswerText.textContent = "";
+
+      elements.questionKicker.innerHTML = "";
+      const badge = document.createElement("span");
+      badge.className = q.scored ? "badge scored" : "badge";
+      badge.textContent = q.scored ? "امتیازی" : "بدون امتیاز";
+      elements.questionKicker.appendChild(badge);
+
+      const level = document.createElement("span");
+      level.className = "badge";
+      level.textContent = q.scored ? `۱ امتیاز از ${toPersianDigits(totalScored)}` : "سؤال فان";
+      elements.questionKicker.appendChild(level);
+
+      elements.options.innerHTML = "";
+      q.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "option-btn";
+        button.type = "button";
+        button.innerHTML = `<span class="option-label">${option}</span><span class="option-icon">${toPersianDigits(index + 1)}</span>`;
+        button.addEventListener("click", () => selectAnswer(index));
+        elements.options.appendChild(button);
+      });
+    }
+
+    function selectAnswer(selectedIndex) {
+      const q = questions[state.current];
+      const isCorrect = selectedIndex === q.correctIndex;
+      const optionButtons = [...elements.options.querySelectorAll(".option-btn")];
+
+      optionButtons.forEach((button, index) => {
+        button.disabled = true;
+        button.classList.add("is-muted");
+        button.querySelector(".option-icon").textContent = "";
+
+        if (index === q.correctIndex) {
+          button.classList.remove("is-muted");
+          button.classList.add("is-correct");
+          button.querySelector(".option-icon").textContent = "✓";
+        }
+
+        if (index === selectedIndex && !isCorrect) {
+          button.classList.remove("is-muted");
+          button.classList.add("is-wrong");
+          button.querySelector(".option-icon").textContent = "×";
+        }
+      });
+
+      if (q.scored && isCorrect) {
+        state.score += 1;
+      }
+
+      state.answers[state.current] = {
+        question: q.question,
+        selected: q.options[selectedIndex],
+        correct: q.options[q.correctIndex],
+        isCorrect,
+        scored: q.scored
+      };
+
+      elements.liveScore.textContent = toPersianDigits(state.score);
+      elements.feedback.className = `feedback show ${q.scored ? (isCorrect ? "good" : "bad") : "neutral"}`;
+      elements.feedbackTitle.textContent = q.scored
+        ? (isCorrect ? "درست زدی!" : "نزدیک بود، ولی نه!")
+        : "این یکی فقط برای لبخند بود!";
+      elements.feedbackText.textContent = q.explanation;
+      elements.correctAnswerText.textContent = `پاسخ درست: ${q.options[q.correctIndex]}`;
+      elements.nextBtn.disabled = false;
+      elements.nextBtn.focus({ preventScroll: true });
+    }
+
+    function nextStep() {
+      if (state.current < questions.length - 1) {
+        state.current += 1;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      elements.quizArea.classList.add("hidden");
+      elements.resultArea.classList.add("show");
+      elements.progressBar.style.width = "100%";
+
+      const wrongScoredCount = state.answers.filter(answer => answer.scored && !answer.isCorrect).length;
+      const profile = getProfile(state.score);
+
+      elements.resultTitle.textContent = profile.title;
+      elements.resultDescription.textContent = profile.description;
+      elements.finalScore.textContent = toPersianDigits(state.score);
+      elements.finalScoreText.textContent = `از ${toPersianDigits(totalScored)} امتیاز`;
+      elements.correctCount.textContent = toPersianDigits(state.score);
+      elements.wrongCount.textContent = toPersianDigits(wrongScoredCount);
+
+      elements.reviewList.innerHTML = "";
+      state.answers.forEach((answer, index) => {
+        const item = document.createElement("div");
+        item.className = `review-item ${answer.scored ? (answer.isCorrect ? "correct" : "wrong") : "fun"}`;
+        const status = answer.scored
+          ? (answer.isCorrect ? "درست" : "نیازمند مرور")
+          : "بدون امتیاز";
+        item.innerHTML = `
+          <strong>${toPersianDigits(index + 1)}. ${answer.question}</strong>
+          <span>${status} | پاسخ درست: ${answer.correct}</span>
+        `;
+        elements.reviewList.appendChild(item);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getProfile(score) {
+      if (score >= 9) {
+        return {
+          title: "نابغه بعدی کریپتو تویی!",
+          description: "تقریباً همه چیز رو دقیق می‌دونی؛ از هاوینگ تا ربات‌های معامله‌گر و امکانات رمزینکس. این سطح یعنی هم دانش داری، هم حواست به جزئیات هست."
+        };
+      }
+
+      if (score >= 7) {
+        return {
+          title: "خیلی کارت درسته!",
+          description: "دانش کریپتویی‌ات بالاست و معلومه با مفاهیم اصلی بازار و ابزارهای رمزینکس آشنایی خوبی داری. چند نکته ریز مونده تا فول‌مارک بگیری."
+        };
+      }
+
+      if (score >= 5) {
+        return {
+          title: "کریپتو رو خوب بلدی!",
+          description: "پایه‌ها رو داری و مسیرت درسته. با کمی مرور درباره سفارش‌ها، ربات‌ها و امکانات رمزینکس می‌تونی نتیجه خیلی بهتری بگیری."
+        };
+      }
+
+      return {
+        title: "عالی بود، ولی می‌شد بهتر پاسخ بدی.",
+        description: "همین که وارد چالش شدی یعنی شروع خوبی داشتی. چند مفهوم کلیدی مثل هاوینگ، DCA، اهرم و امکانات رمزینکس رو مرور کن و دوباره امتحان بده."
+      };
+    }
+
+    function restartQuiz() {
+      state.current = 0;
+      state.score = 0;
+      state.answers = [];
+      elements.quizArea.classList.remove("hidden");
+      elements.resultArea.classList.remove("show");
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function copyResult() {
+      const text = `امتیاز من در کوییز کریپتویی رمزینکس: ${state.score} از ${totalScored} — ${elements.resultTitle.textContent}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        elements.shareBtn.textContent = "نتیجه کپی شد";
+        setTimeout(() => {
+          elements.shareBtn.textContent = "کپی نتیجه";
+        }, 1800);
+      } catch (error) {
+        elements.shareBtn.textContent = "کپی نشد";
+        setTimeout(() => {
+          elements.shareBtn.textContent = "کپی نتیجه";
+        }, 1800);
+      }
+    }
+
+    function toPersianDigits(input) {
+      return String(input).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+    }
+
+    elements.nextBtn.addEventListener("click", nextStep);
+    elements.restartBtn.addEventListener("click", restartQuiz);
+    elements.shareBtn.addEventListener("click", copyResult);
+
+    renderQuestion();
+  </script>
+</body>
+</html>
