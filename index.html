@@ -697,7 +697,7 @@
       <p>به سؤال‌ها جواب بده؛ بعد از هر پاسخ، گزینه درست و توضیح کوتاه رو می‌بینی. آخرش هم امتیازت و لقب کریپتویی‌ات مشخص می‌شه.</p>
     </header>
 
-    <section class="quiz-shell" aria-live="polite">
+    <section class="quiz-shell" id="quizShell" aria-live="polite">
       <div id="quizArea">
         <div class="quiz-top">
           <div class="meta-row">
@@ -869,6 +869,7 @@
       wrongCount: document.getElementById("wrongCount"),
       reviewList: document.getElementById("reviewList"),
       restartBtn: document.getElementById("restartBtn"),
+      quizShell: document.getElementById("quizShell"),
       shareBtn: document.getElementById("shareBtn")
     };
 
@@ -958,14 +959,18 @@
     }
 
     function nextStep() {
-      if (state.current < questions.length - 1) {
-        state.current += 1;
-        renderQuestion();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        showResult();
-      }
-    }
+  if (state.current < questions.length - 1) {
+    state.current += 1;
+    renderQuestion();
+
+    elements.quizShell.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  } else {
+    showResult();
+  }
+}
 
     function showResult() {
       elements.quizArea.classList.add("hidden");
